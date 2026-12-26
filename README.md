@@ -1,46 +1,50 @@
+![modernstore: a shop that restocks itself from weighted pools](.github/banner.jpg)
+
 # ModernStore
 
-Shop a rotazione per Paper. A ogni ciclo pesca gli item da un pool in base al peso. Versione 1.1.2.
+**[Rotate the shop in your browser](https://nyxon-dun.vercel.app/minecraft#store)**, no download needed.
 
-Richiede Paper 1.19+ e Java 17. CoinsEngine e PlaceholderAPI servono per prezzi e saldo. MMOItems e ItemsAdder sono opzionali.
+A rotating shop for Paper. On each cycle it draws items from a pool by weight. Version 1.1.2.
 
-Cartella dati: `plugins/ModernStore/`.
+Requires Paper 1.19+ and Java 17. CoinsEngine and PlaceholderAPI handle prices and balance. MMOItems and ItemsAdder are optional.
 
-## Installazione
+Data folder: `plugins/ModernStore/`.
 
-1. Metti `ModernStore.jar` in `plugins/`.
-2. Avvia il server. Vengono creati `config.yml`, `gui.yml`, `confirmation.yml` e `pools/`.
-3. Dopo una modifica: `/ns admin reload`. Per provare subito una rotazione: `/ns admin forcerotate`.
+## Install
 
-Gli acquisti scalano il saldo con `<currency> take <player> <price>`. Il saldo si legge da PlaceholderAPI. `currency` in `config.yml` è il default CoinsEngine. Si può sovrascrivere sul singolo item.
+1. Put `ModernStore.jar` in `plugins/`.
+2. Start the server. It creates `config.yml`, `gui.yml`, `confirmation.yml`, and `pools/`.
+3. After a change: `/ns admin reload`. To test a rotation right away: `/ns admin forcerotate`.
 
-## Comandi
+Purchases take the balance with `<currency> take <player> <price>`. The balance is read through PlaceholderAPI. `currency` in `config.yml` is the CoinsEngine default, and each item can override it.
 
-| Comando | Cosa fa |
+## Commands
+
+| Command | What it does |
 |---|---|
-| `/ns`, `/ns open` | Apre il pool di default |
-| `/ns open [pool]` | Apre un pool |
-| `/ns open <pool> <player>` | Lo apre a un altro player |
-| `/ns admin edit [pool]` | Editor in game |
-| `/ns admin reload` | Ricarica i file |
-| `/ns admin forcerotate [pool]` | Ruota subito |
+| `/ns`, `/ns open` | Opens the default pool |
+| `/ns open [pool]` | Opens a pool |
+| `/ns open <pool> <player>` | Opens it for another player |
+| `/ns admin edit [pool]` | In-game editor |
+| `/ns admin reload` | Reloads the files |
+| `/ns admin forcerotate [pool]` | Rotates now |
 
-Permessi:
+Permissions:
 
-| Nodo | Default | Cosa fa |
+| Node | Default | What it does |
 |---|---|---|
-| `nyxonstore.open` | tutti | Aprire lo shop |
-| `nyxonstore.vip` | op | Vedere e comprare gli item VIP |
-| `nyxonstore.admin` | op | Editor, reload, forcerotate, vede anche hidden e VIP |
+| `nyxonstore.open` | everyone | Open the shop |
+| `nyxonstore.vip` | op | See and buy VIP items |
+| `nyxonstore.admin` | op | Editor, reload, forcerotate, and sees hidden and VIP items |
 
 ## config.yml
 
-Timer, valuta, broadcast, suoni e icone condivise (nascosto, VIP, esaurito).
+Timer, currency, broadcast, sounds, and shared icons (hidden, VIP, sold out).
 
 ```yaml
 prefix: "<gray>[<gold>ModernStore</gold>]</gray>"
-rotation: "1d 0h 0m"          # d / h / m, es. "12h 30m"
-currency: "gold"              # id CoinsEngine, default globale
+rotation: "1d 0h 0m"          # d / h / m, e.g. "12h 30m"
+currency: "gold"              # CoinsEngine id, global default
 default-pool: "default"
 
 broadcast:
@@ -75,11 +79,11 @@ sounds:
   hidden-reveal: { sound: "ENTITY_EXPERIENCE_ORB_PICKUP", volume: 1.0, pitch: 1.2 }
 ```
 
-Per una testa: `material: "PLAYER_HEAD"` e `texture` (base64, il campo Value) oppure `owner` (skin di un player). `texture` e `owner` valgono solo con `PLAYER_HEAD`. Lo stesso vale per le voci di `confirmation.yml`.
+For a head: `material: "PLAYER_HEAD"` and `texture` (base64, the Value field) or `owner` (a player's skin). `texture` and `owner` only work with `PLAYER_HEAD`. The same goes for the entries in `confirmation.yml`.
 
 ## gui.yml
 
-Gli slot `pool` sono quelli degli item ruotati. Quanti sono, tanti item escono a rotazione. Gli altri slot sono `filler`.
+The `pool` slots hold the rotated items. There are as many items per rotation as `pool` slots. The other slots are `filler`.
 
 ```yaml
 title: "<b><color:#2B2B2B>nyxon store</color></b>"
@@ -96,7 +100,7 @@ slots:
 
 ## confirmation.yml
 
-Menu di conferma. `info` mostra l'item vero, con la lore dello shop.
+Confirmation menu. `info` shows the real item, with the shop lore.
 
 ```yaml
 enabled: true
@@ -112,9 +116,9 @@ slots: {}
 
 ## Pool
 
-Ogni file in `pools/` è uno shop. Il nome del file è il nome del pool: `/ns open <nome>`.
+Each file in `pools/` is a shop. The file name is the pool name: `/ns open <name>`.
 
-MMOItems, con valuta diversa dal default:
+MMOItems, with a currency other than the default:
 
 ```yaml
 vip_sword:
@@ -128,7 +132,7 @@ vip_sword:
   max-purchases: 1
 ```
 
-Item che esegue comandi in console invece di dare un oggetto. `{player}` è chi compra.
+An item that runs console commands instead of giving an object. `{player}` is the buyer.
 
 ```yaml
 daily_kits:
@@ -167,44 +171,44 @@ diamond_pack:
   vip: true
 ```
 
-Campi:
+Fields:
 
-| Campo | Uso |
+| Field | Use |
 |---|---|
 | `type` | `vanilla`, `mmoitems`, `itemsadder`, `command` |
-| `material` | Materiale vanilla |
-| `mmoitems_type`, `mmoitems_id` | Tipo e id MMOItems |
-| `itemsadder-id` | Id `namespace:item` |
-| `display-material` | Icona in GUI per i `command`. Default `COMMAND_BLOCK` |
-| `commands` | Comandi console. `{player}` è l'acquirente |
-| `display-name` | Nome MiniMessage, opzionale |
-| `amount` | Quantità, default 1 |
-| `currency` | Id CoinsEngine. Se manca, usa `config.yml` |
-| `price` | Prezzo |
-| `weight` | Peso in estrazione. Più alto, più spesso esce |
-| `vip` | Richiede `nyxonstore.vip` |
-| `hidden` | Resta mascherato finché non si clicca |
-| `max-purchases` | Limite per rotazione. `-1` = nessuno |
-| `slot` | Slot fisso, oppure `-1` per il piazzamento automatico |
+| `material` | Vanilla material |
+| `mmoitems_type`, `mmoitems_id` | MMOItems type and id |
+| `itemsadder-id` | `namespace:item` id |
+| `display-material` | GUI icon for `command` items. Default `COMMAND_BLOCK` |
+| `commands` | Console commands. `{player}` is the buyer |
+| `display-name` | MiniMessage name, optional |
+| `amount` | Amount, default 1 |
+| `currency` | CoinsEngine id. Falls back to `config.yml` |
+| `price` | Price |
+| `weight` | Draw weight. Higher means it shows up more often |
+| `vip` | Requires `nyxonstore.vip` |
+| `hidden` | Stays masked until clicked |
+| `max-purchases` | Limit per rotation. `-1` = none |
+| `slot` | Fixed slot, or `-1` for automatic placement |
 
-Due player con la GUI aperta non superano `max-purchases`.
+Two players with the GUI open cannot exceed `max-purchases`.
 
 ## PlaceholderAPI
 
-Identificatore: `nyxonstore`.
+Identifier: `nyxonstore`.
 
-| Placeholder | Valore |
+| Placeholder | Value |
 |---|---|
-| `%nyxonstore_default_pool%` | Nome del pool di default |
-| `%nyxonstore_<pool>_rotation_time%` | Tempo alla rotazione (`Xd Xh Xm`) |
-| `%nyxonstore_<pool>_rotation_time_seconds%` | Secondi alla rotazione |
+| `%nyxonstore_default_pool%` | Name of the default pool |
+| `%nyxonstore_<pool>_rotation_time%` | Time to rotation (`Xd Xh Xm`) |
+| `%nyxonstore_<pool>_rotation_time_seconds%` | Seconds to rotation |
 | `%nyxonstore_<pool>_rotation_time_formatted%` | Countdown |
-| `%nyxonstore_<pool>_item_<i>_name%` | Nome o materiale all'indice i |
-| `%nyxonstore_<pool>_item_<i>_price%` | Prezzo |
-| `%nyxonstore_<pool>_item_<i>_purchases%` | Acquisti in questa rotazione |
-| `%nyxonstore_<pool>_item_<i>_max%` | Massimo |
+| `%nyxonstore_<pool>_item_<i>_name%` | Name or material at index i |
+| `%nyxonstore_<pool>_item_<i>_price%` | Price |
+| `%nyxonstore_<pool>_item_<i>_purchases%` | Purchases in this rotation |
+| `%nyxonstore_<pool>_item_<i>_max%` | Maximum |
 | `%nyxonstore_<pool>_item_<i>_soldout%` | `yes` / `no` |
-| `%nyxonstore_<pool>_item_<i>_type%` | Tipo dell'item |
+| `%nyxonstore_<pool>_item_<i>_type%` | Item type |
 
 ## License
 
