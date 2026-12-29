@@ -4,15 +4,15 @@
 
 **[Rotate the shop in your browser](https://nyxon-dun.vercel.app/minecraft#store)**, no download needed.
 
-A rotating shop for Paper. On each cycle it draws items from a pool by weight. Version 1.1.2.
+A rotating shop for Paper. On each cycle it draws items from a pool by weight. Version 1.1.4.
 
-Requires Paper 1.19+ and Java 17. CoinsEngine and PlaceholderAPI handle prices and balance. MMOItems and ItemsAdder are optional.
+Requires Paper 26.2 and Java 25. CoinsEngine and PlaceholderAPI handle prices and balance. MMOItems and ItemsAdder are optional.
 
 Data folder: `plugins/ModernStore/`.
 
 ## Install
 
-1. Put `ModernStore.jar` in `plugins/`.
+1. Put `modernstore-1.1.4.jar` in `plugins/`.
 2. Start the server. It creates `config.yml`, `gui.yml`, `confirmation.yml`, and `pools/`.
 3. After a change: `/ns admin reload`. To test a rotation right away: `/ns admin forcerotate`.
 
