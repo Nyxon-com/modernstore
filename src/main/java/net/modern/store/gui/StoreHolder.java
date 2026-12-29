@@ -1,5 +1,3 @@
-//made with love by nyxon
-
 package net.modern.store.gui;
 
 import org.bukkit.inventory.Inventory;

@@ -1,5 +1,3 @@
-//made with love by nyxon
-
 package net.modern.store;
 
 import net.modern.store.command.ModernStoreCommand;

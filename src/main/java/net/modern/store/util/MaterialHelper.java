@@ -1,5 +1,3 @@
-//made with love by nyxon
-
 package net.modern.store.util;
 
 import org.bukkit.Material;
